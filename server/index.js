@@ -150,8 +150,7 @@ app.post('/api/auth/register', (req, res) => {
     contactNumber,
     livesIn,
     district = 'Colombo',
-    workStatus,
-    workplace = '',
+    frequentTown = '',
     password,
   } = req.body ?? {};
 
@@ -159,7 +158,7 @@ app.post('/api/auth/register', (req, res) => {
   const normalizedEmail = String(email || '').trim().toLowerCase();
   const trimmedPhone = String(contactNumber || '').trim();
   const trimmedLivesIn = String(livesIn || '').trim();
-  const trimmedWorkStatus = String(workStatus || '').trim();
+  const trimmedFrequentTown = String(frequentTown || '').trim();
   const rawPassword = String(password || '');
 
   if (trimmedName.length < 2) {
@@ -169,13 +168,10 @@ app.post('/api/auth/register', (req, res) => {
     return res.status(400).json({ error: 'Please enter a valid email address.' });
   }
   if (trimmedPhone.length < 7) {
-    return res.status(400).json({ error: 'Please enter a valid contact number.' });
+    return res.status(400).json({ error: 'Please enter a valid mobile number.' });
   }
   if (trimmedLivesIn.length < 2) {
-    return res.status(400).json({ error: 'Please enter where you live.' });
-  }
-  if (!trimmedWorkStatus) {
-    return res.status(400).json({ error: 'Please select your work status.' });
+    return res.status(400).json({ error: 'Please enter your home town or area.' });
   }
   if (rawPassword.length < 6) {
     return res.status(400).json({ error: 'Password must be at least 6 characters.' });
@@ -194,9 +190,8 @@ app.post('/api/auth/register', (req, res) => {
     contactNumber: trimmedPhone,
     livesIn: trimmedLivesIn,
     district: String(district || 'Colombo').trim(),
+    frequentTown: trimmedFrequentTown,
     city: `${trimmedLivesIn} • ${String(district || 'Colombo').trim()}`,
-    workStatus: trimmedWorkStatus,
-    workplace: String(workplace || '').trim(),
     ecoPoints: 50,
     totalDisposals: 0,
     totalKgRecycled: 0,
@@ -270,7 +265,7 @@ app.get('/api/auth/me', (req, res) => {
 
 app.patch('/api/profile', (req, res) => {
   const { user } = resolveRequestUser(req);
-  const { name, contactNumber, livesIn, district, workStatus, workplace } = req.body ?? {};
+  const { name, contactNumber, livesIn, district, frequentTown } = req.body ?? {};
 
   if (name && String(name).trim().length >= 2) user.name = String(name).trim();
   if (contactNumber && String(contactNumber).trim().length >= 7) {
@@ -283,11 +278,8 @@ app.patch('/api/profile', (req, res) => {
     user.district = String(district).trim();
   }
   user.city = `${user.livesIn} • ${user.district}`;
-  if (workStatus && String(workStatus).trim()) {
-    user.workStatus = String(workStatus).trim();
-  }
-  if (workplace !== undefined) {
-    user.workplace = String(workplace).trim();
+  if (frequentTown !== undefined) {
+    user.frequentTown = String(frequentTown).trim();
   }
 
   res.json({ profile: sanitizeUser(user) });

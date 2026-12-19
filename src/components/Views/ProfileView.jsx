@@ -1,7 +1,5 @@
 import {
   Activity,
-  Briefcase,
-  Building2,
   Check,
   Edit3,
   FileWarning,
@@ -10,6 +8,7 @@ import {
   LogOut,
   Mail,
   MapPin,
+  Navigation,
   Phone,
   ShieldAlert,
   User,
@@ -35,8 +34,7 @@ export default function ProfileView({
     contactNumber: profile.contactNumber || '',
     livesIn: profile.livesIn || '',
     district: profile.district || 'Colombo',
-    workStatus: profile.workStatus || 'Employed (Full-time)',
-    workplace: profile.workplace || '',
+    frequentTown: profile.frequentTown || '',
   });
 
   async function handleSaveProfile(e) {
@@ -100,8 +98,7 @@ export default function ProfileView({
                     contactNumber: profile.contactNumber || '',
                     livesIn: profile.livesIn || '',
                     district: profile.district || 'Colombo',
-                    workStatus: profile.workStatus || 'Employed (Full-time)',
-                    workplace: profile.workplace || '',
+                    frequentTown: profile.frequentTown || '',
                   });
                   setEditing((v) => !v);
                 }}
@@ -140,7 +137,7 @@ export default function ProfileView({
                 />
               </div>
               <div className="form-field">
-                <label>Contact Number</label>
+                <label>Mobile Number</label>
                 <input
                   className="select-input"
                   value={draft.contactNumber}
@@ -149,7 +146,7 @@ export default function ProfileView({
                 />
               </div>
               <div className="form-field">
-                <label>Lives In (City / Area)</label>
+                <label>Home Town / Area</label>
                 <input
                   className="select-input"
                   value={draft.livesIn}
@@ -167,20 +164,11 @@ export default function ProfileView({
                 />
               </div>
               <div className="form-field">
-                <label>Work Status</label>
+                <label>Frequently Visited Town / Area (Optional)</label>
                 <input
                   className="select-input"
-                  value={draft.workStatus}
-                  onChange={(e) => setDraft({ ...draft, workStatus: e.target.value })}
-                  required
-                />
-              </div>
-              <div className="form-field">
-                <label>Workplace / Campus</label>
-                <input
-                  className="select-input"
-                  value={draft.workplace}
-                  onChange={(e) => setDraft({ ...draft, workplace: e.target.value })}
+                  value={draft.frequentTown}
+                  onChange={(e) => setDraft({ ...draft, frequentTown: e.target.value })}
                 />
               </div>
               <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end' }}>
@@ -209,32 +197,25 @@ export default function ProfileView({
               <div style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 13 }}>
                 <Phone size={15} color="#167d45" />
                 <div>
-                  <div style={{ fontSize: 11, color: '#72857a' }}>Contact Number</div>
+                  <div style={{ fontSize: 11, color: '#72857a' }}>Mobile Number</div>
                   <div style={{ fontWeight: 600 }}>{profile.contactNumber || 'Not set'}</div>
                 </div>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 13 }}>
                 <MapPin size={15} color="#167d45" />
                 <div>
-                  <div style={{ fontSize: 11, color: '#72857a' }}>Lives In</div>
+                  <div style={{ fontSize: 11, color: '#72857a' }}>Home Town / Area</div>
                   <div style={{ fontWeight: 600 }}>
                     {profile.livesIn || 'Colombo'} ({profile.district || 'Colombo'})
                   </div>
                 </div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 13 }}>
-                <Briefcase size={15} color="#167d45" />
-                <div>
-                  <div style={{ fontSize: 11, color: '#72857a' }}>Work Status</div>
-                  <div style={{ fontWeight: 600 }}>{profile.workStatus || 'Member'}</div>
-                </div>
-              </div>
-              {profile.workplace && (
+              {profile.frequentTown && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 13 }}>
-                  <Building2 size={15} color="#167d45" />
+                  <Navigation size={15} color="#167d45" />
                   <div>
-                    <div style={{ fontSize: 11, color: '#72857a' }}>Workplace / Campus</div>
-                    <div style={{ fontWeight: 600 }}>{profile.workplace}</div>
+                    <div style={{ fontSize: 11, color: '#72857a' }}>Frequently Visited Area</div>
+                    <div style={{ fontWeight: 600 }}>{profile.frequentTown}</div>
                   </div>
                 </div>
               )}
